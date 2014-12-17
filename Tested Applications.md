@@ -4,13 +4,13 @@ Works fine
 
 * ping
 * iperf
+* dig/host/nslookup
 
 Partially works
 * nginx
 
 not working
 * nc (AF_UNIX handling issue)
-* dig/host/nslookup (not investigated yet)
 * wget (not investigated yet)
 * curl (not investigated yet)
 
