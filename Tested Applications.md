@@ -1,4 +1,3 @@
-Updated: 17th Dec. 2014
 
 Works fine
 
