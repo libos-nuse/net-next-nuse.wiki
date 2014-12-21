@@ -5,12 +5,12 @@ Works fine
 * ping
 * iperf
 * dig/host/nslookup
+* nc
 
 Partially works
 * nginx
 
 not working
-* nc (AF_UNIX handling issue)
 * wget (not investigated yet)
 * curl (not investigated yet)
 
