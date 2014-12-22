@@ -2,6 +2,8 @@ Navigation:
 
 - [[Home]]
 - [[Documents]]
+- [[Quick Start]]
+- [[Tested Applications]]
 
 <!--
 - [[Howtos|Howto]]
