@@ -61,10 +61,27 @@ route
         gateway 192.168.0.1
 ```
 
-When viftype is TAP, the interface name attached to nuse process is
+When viftype is TAP and PIPE, the interface name attached to nuse process is
 not restricted to be same as physical interfaces of host
 stack. However, viftype RAW, NETMAP, and DPDK require an interface name
 must be same as a physical interface of host stack.
+
+when viftype is PIPE, **pipepath** attribute must be specified.
+PIPE vif creates **named pipe**, and host stack applications can communicate
+with nuse processes through the FIFO pipe.
+When a nuse process sends a packet via a PIPE vif, 
+a host stack application can receive the packet from the pipe using _read_ system call,
+and the application can send packets using _write_ system call.
+
+```
+# viftype PIPE example
+interface pipe0
+        address 192.168.0.11
+        netmask 255.255.255.0
+        macaddr 00:01:01:01:01:11
+        viftype PIPE
+        pipepath /tmp/nuse-1-pipe0
+```
 
 The default interface will be raw socket based network i/o.
 
