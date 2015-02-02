@@ -98,3 +98,14 @@ interface pipe0
 (to be added)
 
 ## configuration via rumpclient (system call proxy)
+NUSE relies on the system call proxy implemented by [rumpkernel](https://github.com/rumpkernel/src-netbsd), which are built via submodule of git.
+
+You need to enable and pull the repository, as following commands.
+
+```
+git submodule init
+git submodule update arch/lib/rump
+```
+
+Then, build NUSE by make library ARCH=lib, as usual.
+
