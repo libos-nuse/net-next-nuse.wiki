@@ -109,3 +109,52 @@ git submodule update arch/lib/rump
 
 Then, build NUSE by make library ARCH=lib, as usual.
 
+### Run with rumpclient (configure IP address by an external process)
+
+In order to an IP address of the process running on NUSE, you can use _**ip**_ command (iproute2) in an external process.
+
+```
+% sudo NUSECONF=./work.orig/nuse.conf.local ./nuse sleep 100
+<5>Linux version 3.18.0+ (tazaki@zakvm-f21) (gcc version 4.9.2 20141101 (Red Hat 4.9.2-1) (GCC) ) #3 Mon Feb 2 15:18:51 JST 2015
+<6>NET: Registered protocol family 16
+<6>NET: Registered protocol family 2
+<6>TCP established hash table entries: 512 (order: 0, 4096 bytes)
+<6>TCP bind hash table entries: 512 (order: 0, 4096 bytes)
+(snip)
+nuse syscall proxy start at unix:///tmp/rump-server-nuse.57772
+```
+
+At the last line, you will see the PATH of rumpserver, _/tmp/rump-server-nuse.57772_ in this case, which is the entrance for external processes of inter/remote process communication (IPC/RPC).
+
+An external process can look at the status of NUSE process, as shown in the following example.
+
+```
+% export LD_PRELOAD=./arch/lib/libnuse-hijack.so
+% export RUMPHIJACK=socket=all
+% export RUMP_SERVER=unix:///tmp/rump-server-nuse.57772
+% ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default 
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: tunl0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default 
+    link/ipip 0.0.0.0 brd 0.0.0.0
+3: gre0@NONE: <NOARP> mtu 1476 qdisc noop state DOWN group default 
+    link/gre 0.0.0.0 brd 0.0.0.0
+4: gretap0@NONE: <BROADCAST,MULTICAST> mtu 1462 qdisc noop state DOWN group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+5: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default 
+    link/sit 0.0.0.0 brd 0.0.0.0
+6: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default 
+    link/tunnel6 :: brd ::
+7: eno16777736: <BROADCAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN group default qlen 1000
+    link/ether 00:01:01:01:01:02 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.209.39/24 brd 192.168.209.255 scope global eno16777736
+       valid_lft forever preferred_lft forever
+    inet6 fe80::201:1ff:fe01:102/64 scope link 
+       valid_lft forever preferred_lft forever
+```
+
+All the IP addresses are independent from host environment, but configured by nuse.conf, exposed by rumpserver listened at **/tmp/rump-server-nuse.57772**.
