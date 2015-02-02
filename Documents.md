@@ -158,3 +158,5 @@ An external process can look at the status of NUSE process, as shown in the foll
 ```
 
 All the IP addresses are independent from host environment, but configured by nuse.conf, exposed by rumpserver listened at **/tmp/rump-server-nuse.57772**.
+
+**Note that, the above example is helped by hijack library, which was specified by LD_PRELOAD and RUMPHIJACK environmental variables. This is not perfect at this moment, some of calls like sysctl(2), if_nametoindex(3) are not intercepted. Need more effort on that.**
