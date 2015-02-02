@@ -1,7 +1,15 @@
 # Configuration
 ## Virtual Interface (vif)
 
-### TAP
+NUSE can choose variety of underlying network interface, called virtual interface (vif), to communicate with the other nodes/processes.
+
+### raw socket
+By default, a raw socket (AF_PACKET) is used for vif. You need a root privilege with this vif.
+
+```
+sudo NUSECONF=nuse.conf ./nuse ping www.google.com
+```
+
 ### DPDK
 #### Build
 You need to build dpdk sdk first.
@@ -86,6 +94,7 @@ interface pipe0
         pipepath /tmp/nuse-1-pipe0
 ```
 
-### raw socket
+### TAP
+(to be added)
 
 ## configuration via rumpclient (system call proxy)
