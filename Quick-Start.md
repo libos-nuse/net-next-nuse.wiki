@@ -1,8 +1,10 @@
 ## Build
 
 ```
+ git clone https://github.com/libos-nuse/net-next-nuse.git
+ cd net-next-nuse
  make defconfig ARCH=lib
- make library ARCH=lib OPT=no
+ make library ARCH=lib
 ```
 
 you should see libnuse-linux.so.
@@ -62,3 +64,4 @@ The default interface will be raw socket based network i/o.
 - Fedora 19 64bits
 - Ubuntu 13.04 64bits
 - Ubuntu 14.04 64bits
+- Debian 8.0 64bits
