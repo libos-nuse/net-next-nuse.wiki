@@ -7,7 +7,7 @@
  make library ARCH=lib
 ```
 
-you should see libnuse-linux.so.
+you should see libnuse-linux.so in the directory 'arch/lib'.
 
 
 ## Run
@@ -15,6 +15,9 @@ you should see libnuse-linux.so.
 A wrapper script called **nuse** takes your application running with NUSE.
 
 ```
+ cd arch/lib
+ cp nuse.conf.example nuse.conf
+ (edit nuse.conf with your preference)
  sudo NUSECONF=nuse.conf ./nuse ping 172.16.0.2
 ```
 
