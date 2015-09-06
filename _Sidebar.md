@@ -3,6 +3,7 @@ Navigation:
 - [[Home]]
 - [[Documents]]
 - [[Quick Start]]
+- [[Development]]
 - [[Tested Applications]]
 
 <!--
