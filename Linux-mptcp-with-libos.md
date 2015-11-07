@@ -1,4 +1,6 @@
-You may want to use Multipath TCP.
+You may want to use Multipath TCP, but you can't, or don't want to replace your host kernel.
+
+This is a wiki for you.
 
 
 ### Build a libos library
