@@ -7,7 +7,7 @@
  make library ARCH=lib
 ```
 
-you should see libnuse-linux.so in the directory 'arch/lib'.
+you should see libnuse-linux.so in the directory 'arch/lib/tools'.
 
 
 ## Run
