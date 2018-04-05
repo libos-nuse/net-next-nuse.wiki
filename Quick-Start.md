@@ -16,7 +16,7 @@ A wrapper script called **nuse** takes your application running with NUSE.
 
 ```
  cd arch/lib/tools
- cp nuse.conf.example nuse.conf
+ cp nuse.conf.sample nuse.conf
  (edit nuse.conf with your preference)
  sudo NUSECONF=nuse.conf ./nuse ping www.google.com
 ```
